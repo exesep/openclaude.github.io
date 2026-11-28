@@ -1,1 +1,35 @@
-
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">OpenCode V2 terminal</title>
+  <desc id="desc">OpenCode logo and terminal illustration for Android Termux, Windows CMD, and macOS Terminal.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a0b"/>
+      <stop offset="1" stop-color="#1b100b"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8148"/>
+      <stop offset="1" stop-color="#e8551f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="56" y="56" width="1088" height="518" rx="28" fill="#111113" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+  <rect x="56" y="56" width="1088" height="60" rx="28" fill="#0a0a0b"/>
+  <circle cx="122" cy="122" r="10" fill="#ff5f57"/>
+  <circle cx="154" cy="122" r="10" fill="#febc2e"/>
+  <circle cx="186" cy="122" r="10" fill="#28c840"/>
+  <g transform="translate(88 224)">
+    <rect width="132" height="132" rx="28" fill="url(#orange)"/>
+    <path d="M34 42l30 24-30 24" fill="none" stroke="#180a03" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M76 94h30" fill="none" stroke="#180a03" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <text x="252" y="286" fill="#f4f1ea" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-2">OpenCode</text>
+  <text x="254" y="332" fill="#ff8148" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">V2</text>
+  <text x="88" y="430" fill="#e8e5df" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30">$ opencode</text>
+  <text x="88" y="476" fill="#bdb8ae" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24">Termux · Windows CMD · macOS</text>
+  <text x="88" y="522" fill="#ff8148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24">coding with AI from your terminal</text>
+  <rect x="760" y="224" width="352" height="244" rx="18" fill="#0a0a0b" stroke="rgba(255,255,255,.12)"/>
+  <text x="792" y="278" fill="#ff8148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24">$ npm install -g @opencode/cli</text>
+  <text x="792" y="324" fill="#e8e5df" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24">$ opencode --version</text>
+  <text x="792" y="382" fill="#28c840" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24">OpenCode V2.4.2</text>
+  <text x="792" y="428" fill="#bdb8ae" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22">ready</text>
+</svg>
