@@ -1,0 +1,4171 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Panduan lengkap install OpenCode V2 di Termux, Windows CMD, dan macOS. Semua perintah copy-paste, prasyarat, verifikasi, dan solusi error."
+    />
+    <meta name="theme-color" content="#0a0a0b" />
+    <title>Install OpenCode di Termux, Windows &amp; macOS — Panduan V2</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <noscript>
+      <style>
+        .platform-panel[hidden] {
+          display: block !important;
+        }
+        .platform-tabs {
+          display: none !important;
+        }
+        .platform-panel {
+          margin-top: 24px;
+        }
+        .reading-progress {
+          display: none;
+        }
+        #themeToggle,
+        #menuToggle {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var saved = localStorage.getItem("oc-theme");
+          var theme =
+            saved ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+
+        /* If the main script never boots, keep all content readable. */
+        window.setTimeout(function () {
+          if (window.__ocReady) return;
+          document.documentElement.classList.remove("js");
+          var tabs = document.querySelector(".platform-tabs");
+          if (tabs) tabs.hidden = true;
+          var themeButton = document.getElementById("themeToggle");
+          if (themeButton) themeButton.hidden = true;
+          var menuButton = document.getElementById("menuToggle");
+          if (menuButton) menuButton.hidden = true;
+          document
+            .querySelectorAll(".platform-panel[hidden]")
+            .forEach(function (panel) {
+              panel.hidden = false;
+            });
+        }, 2000);
+      })();
+    </script>
+  </head>
+  <body id="atas">
+    <a class="skip-link" href="#panduan">Lewati ke panduan</a>
+
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+        <path
+          d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+        ></path>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m20 6-11 11-5-5"></path>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14"></path>
+        <path d="m13 6 6 6-6 6"></path>
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 5v14"></path>
+        <path d="m19 12-7 7-7-7"></path>
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="18" rx="3"></rect>
+        <path d="m7 9 3 3-3 3"></path>
+        <path d="M13 15h4"></path>
+      </symbol>
+      <symbol id="i-smartphone" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+        <path d="M11 18h2"></path>
+      </symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24">
+        <path
+          d="M3 4.5 10.5 3v8H3V4.5Zm9.5-1.7L21 1.5V11h-8.5V2.8ZM3 13h7.5v8L3 19.5V13Zm9.5 0H21v9.5L12.5 21V13Z"
+          fill="currentColor"
+          stroke="none"
+        ></path>
+      </symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="11" rx="2"></rect>
+        <path d="M2 19h20"></path>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"
+        ></path>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M15 3h6v6"></path>
+        <path d="M10 14 21 3"></path>
+        <path
+          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+        ></path>
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path
+          d="M10.3 3.7 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"
+        ></path>
+        <path d="M12 9v4M12 17h.01"></path>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 11v5M12 8h.01"></path>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path
+          d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"
+        ></path>
+        <path
+          d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"
+        ></path>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+        <path d="m9 12 2 2 4-4"></path>
+      </symbol>
+      <symbol id="i-package" viewBox="0 0 24 24">
+        <path d="m21 8-9-5-9 5v8l9 5 9-5V8Z"></path>
+        <path d="m3.3 8.2 8.7 4.8 8.7-4.8M12 13v8"></path>
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 19.3 3 5.4 5.4 0 0 0 19.2 0S18 0 15 2a13.4 13.4 0 0 0-6 0C6 0 4.8 0 4.8 0a5.4 5.4 0 0 0-.1 3A5.8 5.8 0 0 0 3.2 7.1c0 5.8 3.5 7 6.8 7.4A4.8 4.8 0 0 0 9 18v4"
+        ></path>
+        <path d="M9 19c-3 .9-3-1.5-4.2-2"></path>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+        ></path>
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="7.5" cy="15.5" r="4.5"></circle>
+        <path d="m11 12 9-9M17 6l3 3M14 9l3 3"></path>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+        <path d="M21 3v5h-5"></path>
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"></path>
+      </symbol>
+    </svg>
+
+    <div class="reading-progress" aria-hidden="true">
+      <span id="readingBar"></span>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="brand" href="#atas" aria-label="Kembali ke atas">
+          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <span class="brand-text">opencode<span>.guide</span></span>
+          <span class="brand-badge">UNOFFICIAL</span>
+        </a>
+
+        <nav class="nav" id="mainNav" aria-label="Navigasi utama">
+          <a href="#ringkasan">Ringkasan</a>
+          <a href="#panduan">Panduan</a>
+          <a href="#readme-opencode">README</a>
+          <a href="#panduan" data-platform-link="termux">Termux</a>
+          <a href="#panduan" data-platform-link="windows">Windows</a>
+          <a href="#panduan" data-platform-link="macos">macOS</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="product-toggle"
+            id="productToggle"
+            type="button"
+            aria-label="Ganti produk OpenCode atau Claude Code"
+            aria-pressed="false"
+            data-no-translate
+            title="Ganti produk"
+          >
+            <span data-product-label>OpenCode</span>
+          </button>
+          <button
+            class="lang-toggle"
+            id="langToggle"
+            type="button"
+            aria-label="Ganti bahasa Indonesia atau Inggris"
+            aria-pressed="false"
+            data-no-translate
+            title="Ganti bahasa"
+          >
+            <span data-lang-label>ID</span>
+          </button>
+          <a
+            class="btn btn-secondary btn-sm header-download"
+            href="downloads/opencode-tutorial.zip"
+            download="opencode-tutorial.zip"
+            aria-label="Download semua file website sebagai ZIP"
+          >
+            Download ZIP
+          </a>
+          <a
+            class="btn btn-ghost btn-sm header-docs"
+            href="https://opencode.ai/docs/"
+            target="_blank"
+            rel="noopener"
+          >
+            Docs
+            <svg class="icon icon-sm" aria-hidden="true">
+              <use href="#i-external"></use>
+            </svg>
+          </a>
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            type="button"
+            aria-label="Ganti tema terang atau gelap"
+          >
+            <svg class="icon theme-icon-sun" aria-hidden="true">
+              <use href="#i-sun"></use>
+            </svg>
+            <svg class="icon theme-icon-moon" aria-hidden="true">
+              <use href="#i-moon"></use>
+            </svg>
+          </button>
+          <button
+            class="icon-btn menu-btn"
+            id="menuToggle"
+            type="button"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            aria-controls="mainNav"
+          >
+            <svg class="icon menu-icon-open" aria-hidden="true">
+              <use href="#i-menu"></use>
+            </svg>
+            <svg class="icon menu-icon-close" aria-hidden="true">
+              <use href="#i-close"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="top-note">
+      <div class="container top-note-inner">
+        <span class="top-note-icon"
+          ><svg class="icon icon-sm" aria-hidden="true">
+            <use href="#i-alert"></use></svg
+        ></span>
+        <p>
+          <strong>Catatan:</strong> OpenCode V2 belum mendukung Termux secara
+          resmi. Tersedia jalur komunitas dan proot Ubuntu.
+        </p>
+        <a href="#panduan" data-platform-link="termux"
+          >Lihat panduan Termux
+          <svg class="icon icon-xs" aria-hidden="true">
+            <use href="#i-arrow-right"></use></svg
+        ></a>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-badge reveal">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Panduan V2 · Diperbarui November 2026
+            </div>
+            <h1 class="reveal">
+              Install OpenCode di
+              <span class="text-gradient">Termux, Windows, dan Mac.</span>
+            </h1>
+            <p class="hero-lead reveal">
+              Panduan copy-paste untuk memasang coding agent OpenCode V2 —
+              lengkap dengan prasyarat, perintah verifikasi, dan solusi error
+              yang paling sering muncul.
+            </p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="#panduan">
+                Mulai install
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow-down"></use>
+                </svg>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://opencode.ai/docs/"
+                target="_blank"
+                rel="noopener"
+              >
+                Dokumentasi resmi
+                <svg class="icon icon-sm" aria-hidden="true">
+                  <use href="#i-external"></use>
+                </svg>
+              </a>
+            </div>
+            <div class="hero-meta reveal">
+              <span
+                ><svg class="icon icon-sm" aria-hidden="true">
+                  <use href="#i-terminal"></use>
+                </svg>
+                3 platform</span
+              >
+              <span
+                ><svg class="icon icon-sm" aria-hidden="true">
+                  <use href="#i-clock"></use>
+                </svg>
+                ±5 menit</span
+              >
+              <span
+                ><svg class="icon icon-sm" aria-hidden="true">
+                  <use href="#i-shield"></use>
+                </svg>
+                Copy-paste siap</span
+              >
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="terminal-card">
+              <div class="terminal-top">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div
+                  class="terminal-tabs"
+                  role="tablist"
+                  aria-label="Contoh perintah per platform"
+                >
+                  <button
+                    class="term-tab is-active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-term="macos"
+                  >
+                    macOS
+                  </button>
+                  <button
+                    class="term-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-term="windows"
+                  >
+                    Windows
+                  </button>
+                  <button
+                    class="term-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-term="termux"
+                  >
+                    Termux
+                  </button>
+                </div>
+                <span class="terminal-label">install</span>
+              </div>
+              <div class="terminal-body">
+                <div class="term-command-line">
+                  <span class="term-prompt" id="termPrompt">$</span>
+                  <span class="term-command" id="termCommand"
+                    >curl -fsSL https://opencode.ai/v2/install | bash</span
+                  ><span class="term-cursor" aria-hidden="true"></span>
+                </div>
+                <div class="term-output" id="termOutput" aria-live="polite">
+                  <div class="term-out-line">
+                    <span class="out-mark">✓</span
+                    ><span>OpenCode v2.4.x terpasang</span>
+                  </div>
+                  <div class="term-out-line is-hint">
+                    <span class="out-mark">→</span
+                    ><span>Jalankan: opencode</span>
+                  </div>
+                </div>
+              </div>
+              <div class="terminal-bottom">
+                <span class="term-status"
+                  ><span class="status-dot"></span> opencode v2.4.x</span
+                >
+                <span class="term-hint">enter ↵ untuk menjalankan</span>
+              </div>
+            </div>
+            <div class="float-badge float-badge-a">
+              <svg class="icon icon-sm" aria-hidden="true">
+                <use href="#i-check"></use>
+              </svg>
+              V2 ready
+            </div>
+            <div class="float-badge float-badge-b">
+              <svg class="icon icon-sm" aria-hidden="true">
+                <use href="#i-spark"></use>
+              </svg>
+              Free models
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section quick-section" id="ringkasan">
+        <div class="container">
+          <div class="section-heading split reveal">
+            <div>
+              <span class="eyebrow">Ringkasan cepat</span>
+              <h2>Tiga platform,<br />tiga perintah.</h2>
+            </div>
+            <p>
+              Sudah punya prasyaratnya? Salin perintah di bawah. Belum yakin?
+              Ikuti panduan lengkap per langkah di bagian berikutnya.
+            </p>
+          </div>
+
+          <div class="quick-grid">
+            <article class="quick-card reveal">
+              <div class="quick-top">
+                <span class="platform-icon is-termux"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-smartphone"></use></svg
+                ></span>
+                <div class="quick-title">
+                  <strong>Termux</strong>
+                  <span>Android · native</span>
+                </div>
+                <span class="pill pill-warn">Komunitas</span>
+              </div>
+              <div class="quick-command">
+                <code
+                  >curl -fsSL https://hope2333.github.io/repo/install.sh | sh -s
+                  -- --install opencode</code
+                >
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah Termux"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="quick-note">
+                <svg class="icon icon-xs" aria-hidden="true">
+                  <use href="#i-info"></use>
+                </svg>
+                Butuh <code>curl</code>. Android 9+, aarch64, ±200 MB.
+              </p>
+            </article>
+
+            <article class="quick-card reveal">
+              <div class="quick-top">
+                <span class="platform-icon is-windows"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-windows"></use></svg
+                ></span>
+                <div class="quick-title">
+                  <strong>Windows</strong>
+                  <span>CMD · npm</span>
+                </div>
+                <span class="pill pill-ok">Resmi</span>
+              </div>
+              <div class="quick-command">
+                <code>npm install -g @opencode/cli</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah Windows"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="quick-note">
+                <svg class="icon icon-xs" aria-hidden="true">
+                  <use href="#i-info"></use>
+                </svg>
+                Install Node.js LTS dulu, lalu buka CMD baru.
+              </p>
+            </article>
+
+            <article class="quick-card reveal">
+              <div class="quick-top">
+                <span class="platform-icon is-macos"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-laptop"></use></svg
+                ></span>
+                <div class="quick-title">
+                  <strong>macOS</strong>
+                  <span>Terminal · curl</span>
+                </div>
+                <span class="pill pill-ok">Resmi</span>
+              </div>
+              <div class="quick-command">
+                <code>curl -fsSL https://opencode.ai/v2/install | bash</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah macOS"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="quick-note">
+                <svg class="icon icon-xs" aria-hidden="true">
+                  <use href="#i-info"></use>
+                </svg>
+                Terminal bawaan sudah cukup. Apple silicon &amp; Intel.
+              </p>
+            </article>
+          </div>
+
+          <p class="quick-footnote reveal">
+            Perintah di atas mengunduh versi terbaru. Untuk keamanan, baca dulu
+            skrip installer sebelum menjalankannya — tautan sumber ada di
+            footer.
+          </p>
+        </div>
+      </section>
+
+      <section class="section guide-section" id="panduan">
+        <div class="container">
+          <div class="section-heading center reveal">
+            <span class="eyebrow">Panduan lengkap</span>
+            <h2>Pilih platformmu.</h2>
+            <p>
+              Setiap langkah punya tombol salin dan penanda selesai. Progres
+              tersimpan otomatis di browser ini.
+            </p>
+          </div>
+
+          <div
+            class="platform-tabs reveal"
+            role="tablist"
+            aria-label="Pilih platform install"
+          >
+            <button
+              class="platform-tab is-active"
+              id="tab-termux"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-termux"
+              data-platform="termux"
+            >
+              <span class="tab-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-smartphone"></use></svg
+              ></span>
+              <span class="tab-text"
+                ><strong>Termux</strong><small>Android · komunitas</small></span
+              >
+            </button>
+            <button
+              class="platform-tab"
+              id="tab-windows"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-windows"
+              tabindex="-1"
+              data-platform="windows"
+            >
+              <span class="tab-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-windows"></use></svg
+              ></span>
+              <span class="tab-text"
+                ><strong>Windows</strong><small>CMD · npm</small></span
+              >
+            </button>
+            <button
+              class="platform-tab"
+              id="tab-macos"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-macos"
+              tabindex="-1"
+              data-platform="macos"
+            >
+              <span class="tab-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-laptop"></use></svg
+              ></span>
+              <span class="tab-text"
+                ><strong>macOS</strong><small>Terminal · curl</small></span
+              >
+            </button>
+          </div>
+
+          <div class="platform-panels">
+            <section
+              class="platform-panel is-active"
+              id="panel-termux"
+              role="tabpanel"
+              aria-labelledby="tab-termux"
+              data-panel="termux"
+            >
+              <div class="guide-layout">
+                <aside class="guide-rail">
+                  <div class="rail-card progress-card">
+                    <div class="rail-card-head">
+                      <span>Kemajuan</span>
+                      <button
+                        class="reset-btn"
+                        type="button"
+                        data-reset="termux"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                    <div
+                      class="progress-ring"
+                      data-progress-ring="termux"
+                      style="--progress: 0"
+                    >
+                      <div class="progress-ring-inner">
+                        <strong data-progress-value="termux">0%</strong>
+                        <span data-progress-count="termux">0/5</span>
+                      </div>
+                    </div>
+                    <p class="progress-caption">
+                      Tandai langkah yang sudah selesai. Progres disimpan di
+                      browser ini.
+                    </p>
+                  </div>
+
+                  <div class="rail-card method-card">
+                    <span class="rail-label">Metode utama</span>
+                    <h3>Native Bionic</h3>
+                    <p>
+                      Build komunitas tanpa proot. Ringan dan langsung berjalan
+                      di Termux.
+                    </p>
+                    <ul class="fact-list">
+                      <li><span>Platform</span><strong>Android 9+</strong></li>
+                      <li><span>Arsitektur</span><strong>aarch64</strong></li>
+                      <li><span>Ukuran</span><strong>±200 MB</strong></li>
+                      <li><span>Sumber</span><strong>Komunitas</strong></li>
+                    </ul>
+                    <a
+                      class="rail-link"
+                      href="https://github.com/Hope2333/opencode-termux"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Lihat repo build
+                      <svg class="icon icon-xs" aria-hidden="true">
+                        <use href="#i-external"></use>
+                      </svg>
+                    </a>
+                  </div>
+
+                  <nav class="rail-nav" aria-label="Langkah install Termux">
+                    <a href="#termux-step-1"><span>01</span> Siapkan Termux</a>
+                    <a href="#termux-step-2"><span>02</span> Cek perangkat</a>
+                    <a href="#termux-step-3"
+                      ><span>03</span> Install OpenCode</a
+                    >
+                    <a href="#termux-step-4"><span>04</span> Verifikasi</a>
+                    <a href="#termux-step-5"><span>05</span> Jalankan</a>
+                  </nav>
+                </aside>
+
+                <div class="panel-card">
+                  <div class="panel-head">
+                    <span class="panel-icon is-termux"
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#i-smartphone"></use></svg
+                    ></span>
+                    <div>
+                      <span class="panel-kicker">Android · Termux</span>
+                      <h3>OpenCode native di saku.</h3>
+                      <p>
+                        Jalankan coding agent langsung dari HP tanpa proot.
+                        Build komunitas ini memakai Bionic, jadi tidak
+                        membutuhkan glibc.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="callout callout-warn">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-alert"></use>
+                    </svg>
+                    <div>
+                      <strong>Belum didukung resmi.</strong>
+                      <p>
+                        OpenCode V2 belum menyertakan Android di paket npm
+                        resminya. Panduan utama di bawah memakai build native
+                        komunitas; alternatif proot memakai installer resmi di
+                        dalam Ubuntu.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="steps">
+                    <article class="step" id="termux-step-1" data-step="1">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 1 selesai"
+                      >
+                        <span class="step-number">01</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 01</span>
+                        <h4>Siapkan Termux yang benar</h4>
+                        <p>
+                          Gunakan Termux dari F-Droid atau GitHub. Versi Play
+                          Store sering tertinggal dan bisa memicu error paket.
+                          Setelah dibuka, perbarui daftar paketnya.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">bash</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah update Termux"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>pkg update -y &amp;&amp; pkg upgrade -y</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Jika muncul prompt konfigurasi, tekan Enter untuk
+                          memakai nilai default.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="termux-step-2" data-step="2">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 2 selesai"
+                      >
+                        <span class="step-number">02</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 02</span>
+                        <h4>Cek arsitektur dan dependensi</h4>
+                        <p>
+                          Build native hanya tersedia untuk
+                          <strong>aarch64 (ARM64)</strong>. Cek arsitektur
+                          perangkatmu; hasil yang diharapkan adalah
+                          <code>aarch64</code>.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">bash</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah cek arsitektur"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>uname -m</code></pre>
+                        </div>
+                        <p>
+                          Lalu pasang <code>curl</code> dan
+                          <code>tar</code> untuk proses unduh.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">bash</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah install dependensi"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>pkg install -y curl tar</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Butuh Android 9+ dan ruang kosong ±200 MB. Jika
+                          hasilnya <code>armv7</code> atau <code>x86_64</code>,
+                          lewati metode ini dan pakai alternatif proot di bawah.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="termux-step-3" data-step="3">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 3 selesai"
+                      >
+                        <span class="step-number">03</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 03</span>
+                        <h4>Install OpenCode dari repo komunitas</h4>
+                        <p>
+                          Perintah ini menambahkan repo paket Hope2333 lalu
+                          memasang build native OpenCode V2. Skripnya pihak
+                          ketiga — buka repo-nya jika ingin memeriksa isinya
+                          sebelum menjalankan.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">bash</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah install OpenCode Termux"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>curl -fsSL https://hope2333.github.io/repo/install.sh | sh -s -- --install opencode</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Jangan jalankan
+                          <code>npm install -g @opencode/cli</code> langsung di
+                          Termux. Paket resmi belum mendukung Android dan akan
+                          gagal dengan <code>EBADPLATFORM</code>.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="termux-step-4" data-step="4">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 4 selesai"
+                      >
+                        <span class="step-number">04</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 04</span>
+                        <h4>Verifikasi hasil instalasi</h4>
+                        <p>
+                          Pastikan binary bisa dipanggil dan versinya terbaca.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">bash</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah cek versi OpenCode"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>opencode --version</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Hasil yang diharapkan: <code>opencode v2.x.x</code>.
+                          Kalau perintah tidak ditemukan, tutup lalu buka lagi
+                          Termux.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="termux-step-5" data-step="5">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 5 selesai"
+                      >
+                        <span class="step-number">05</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 05</span>
+                        <h4>Jalankan dan hubungkan model</h4>
+                        <p>
+                          Buat folder proyek, masuk ke dalamnya, lalu buka TUI
+                          OpenCode.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">bash</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah menjalankan OpenCode"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>mkdir -p ~/proyek
+cd ~/proyek
+opencode</code></pre>
+                        </div>
+                        <p>
+                          Di dalam TUI, ketik <code>/connect</code> untuk
+                          menghubungkan provider. Setelah itu
+                          <code>/models</code> untuk memilih model. Model gratis
+                          sudah tersedia untuk mulai.
+                        </p>
+                        <p class="step-note">
+                          Update dengan <code>pkg upgrade opencode</code>.
+                          Keluar dari TUI dengan <code>Ctrl+C</code> dua kali
+                          atau ikuti petunjuk di layar.
+                        </p>
+                      </div>
+                    </article>
+                  </div>
+
+                  <details class="alt-method" id="termux-keyboard">
+                    <summary>
+                      <span class="alt-summary">
+                        <span class="alt-kicker">Tips Termux</span>
+                        <span class="alt-title"
+                          >Keyboard soft tidak bisa Shift+Tab?</span
+                        >
+                      </span>
+                      <span class="chevron" aria-hidden="true"></span>
+                    </summary>
+                    <div class="alt-body">
+                      <p>
+                        Di keyboard Termux, <kbd>Shift</kbd>+<kbd>Tab</kbd>
+                        sering tidak bisa dikirim. Ganti binding untuk berpindah
+                        agent ke <kbd>Tab</kbd> lewat file konfigurasi CLI.
+                      </p>
+                      <div class="code-block">
+                        <div class="code-bar">
+                          <span class="code-lang">bash</span>
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy
+                            aria-label="Salin perintah konfigurasi keyboard Termux"
+                          >
+                            <svg class="icon copy-icon" aria-hidden="true">
+                              <use href="#i-copy"></use>
+                            </svg>
+                            <svg class="icon check-icon" aria-hidden="true">
+                              <use href="#i-check"></use>
+                            </svg>
+                            <span>Salin</span>
+                          </button>
+                        </div>
+                        <pre><code>mkdir -p ~/.config/opencode
+cat &gt; ~/.config/opencode/cli.json &lt;&lt;'EOF'
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "keybinds": {
+    "agent.cycle": "tab",
+    "agent.cycle.reverse": "shift+tab"
+  }
+}
+EOF</code></pre>
+                      </div>
+                      <p class="step-note">
+                        Konfigurasi ini dibaca langsung oleh OpenCode V2. Tidak
+                        perlu restart aplikasi.
+                      </p>
+                    </div>
+                  </details>
+
+                  <details class="alt-method" id="termux-proot">
+                    <summary>
+                      <span class="alt-summary">
+                        <span class="alt-kicker">Alternatif</span>
+                        <span class="alt-title"
+                          >Proot Ubuntu — pakai installer resmi</span
+                        >
+                      </span>
+                      <span class="chevron" aria-hidden="true"></span>
+                    </summary>
+                    <div class="alt-body">
+                      <p>
+                        Metode ini menjalankan binary Linux resmi di dalam
+                        Ubuntu proot. Lebih berat (±1–2 GB) dan sedikit lebih
+                        lambat, tetapi tidak bergantung pada build komunitas.
+                      </p>
+                      <div class="callout callout-info">
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-info"></use>
+                        </svg>
+                        <div>
+                          <strong>Kapan memilih ini?</strong>
+                          <p>
+                            Jika arsitekturmu bukan aarch64, build native gagal,
+                            atau kamu lebih nyaman memakai installer resmi
+                            OpenCode.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="alt-step">
+                        <span class="alt-step-number">01</span>
+                        <div>
+                          <h5>Install proot-distro dan Ubuntu</h5>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">bash · Termux</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin perintah install proot Ubuntu"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>pkg install -y proot-distro
+proot-distro install ubuntu
+proot-distro login ubuntu</code></pre>
+                          </div>
+                          <p class="step-note">
+                            Perintah terakhir membuka shell Ubuntu. Semua
+                            perintah berikutnya dijalankan di dalam Ubuntu,
+                            bukan di Termux.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="alt-step">
+                        <span class="alt-step-number">02</span>
+                        <div>
+                          <h5>Siapkan dependensi Ubuntu</h5>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">bash · Ubuntu</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin perintah update Ubuntu"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>apt update &amp;&amp; apt upgrade -y
+apt install -y curl ca-certificates tar</code></pre>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="alt-step">
+                        <span class="alt-step-number">03</span>
+                        <div>
+                          <h5>Install OpenCode resmi</h5>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">bash · Ubuntu</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin installer resmi OpenCode di Ubuntu"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>curl -fsSL https://opencode.ai/v2/install | bash
+exec bash
+opencode --version</code></pre>
+                          </div>
+                          <p class="step-note">
+                            Installer menaruh binary di
+                            <code>~/.opencode/bin</code> dan menambahkan PATH ke
+                            <code>~/.bashrc</code>.
+                            <code>exec bash</code> memuat ulang konfigurasi
+                            tersebut.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="alt-step">
+                        <span class="alt-step-number">04</span>
+                        <div>
+                          <h5>Akses penyimpanan Android (opsional)</h5>
+                          <p>
+                            Untuk mengakses folder Android, keluar dulu dari
+                            Ubuntu dengan <code>exit</code>. Setelah kembali ke
+                            Termux, siapkan izin storage lalu login ulang dengan
+                            bind mount:
+                          </p>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">bash · Termux</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin perintah akses storage Android"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>termux-setup-storage
+proot-distro login ubuntu --bind /sdcard:/sdcard</code></pre>
+                          </div>
+                          <p class="step-note">
+                            Jika kamu sudah berada di Termux, langsung jalankan
+                            dua perintah di atas tanpa <code>exit</code>.
+                          </p>
+                          <p>
+                            Di dalam Ubuntu, folder Android bisa diakses lewat
+                            <code>/sdcard</code>.
+                          </p>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">bash · Ubuntu</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin perintah buka folder Download"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>cd /sdcard/Download
+opencode</code></pre>
+                          </div>
+                          <p class="step-note">
+                            Untuk performa terbaik, simpan proyek di home
+                            Ubuntu. Folder <code>/sdcard</code> lebih lambat
+                            karena melewati lapisan proot.
+                          </p>
+                        </div>
+                      </div>
+
+                      <p class="alt-footer-note">
+                        Update di dalam Ubuntu: <code>opencode upgrade</code>.
+                        Untuk keluar dari proot: <code>exit</code>.
+                      </p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </section>
+
+            <section
+              class="platform-panel"
+              id="panel-windows"
+              role="tabpanel"
+              aria-labelledby="tab-windows"
+              data-panel="windows"
+              hidden
+            >
+              <div class="guide-layout">
+                <aside class="guide-rail">
+                  <div class="rail-card progress-card">
+                    <div class="rail-card-head">
+                      <span>Kemajuan</span>
+                      <button
+                        class="reset-btn"
+                        type="button"
+                        data-reset="windows"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                    <div
+                      class="progress-ring"
+                      data-progress-ring="windows"
+                      style="--progress: 0"
+                    >
+                      <div class="progress-ring-inner">
+                        <strong data-progress-value="windows">0%</strong>
+                        <span data-progress-count="windows">0/5</span>
+                      </div>
+                    </div>
+                    <p class="progress-caption">
+                      Tandai langkah yang sudah selesai. Progres disimpan di
+                      browser ini.
+                    </p>
+                  </div>
+
+                  <div class="rail-card method-card">
+                    <span class="rail-label">Metode utama</span>
+                    <h3>npm resmi</h3>
+                    <p>
+                      Cara paling mudah di Windows. npm memasang binary native
+                      dan mengatur PATH otomatis.
+                    </p>
+                    <ul class="fact-list">
+                      <li>
+                        <span>Platform</span><strong>Windows 10/11</strong>
+                      </li>
+                      <li>
+                        <span>Prasyarat</span><strong>Node.js LTS</strong>
+                      </li>
+                      <li><span>Ukuran</span><strong>±300 MB</strong></li>
+                      <li><span>Sumber</span><strong>Resmi</strong></li>
+                    </ul>
+                    <a
+                      class="rail-link"
+                      href="https://nodejs.org/en/download"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Unduh Node.js
+                      <svg class="icon icon-xs" aria-hidden="true">
+                        <use href="#i-external"></use>
+                      </svg>
+                    </a>
+                  </div>
+
+                  <nav class="rail-nav" aria-label="Langkah install Windows">
+                    <a href="#windows-step-1"><span>01</span> Buka CMD</a>
+                    <a href="#windows-step-2"
+                      ><span>02</span> Install Node.js</a
+                    >
+                    <a href="#windows-step-3"
+                      ><span>03</span> Install OpenCode</a
+                    >
+                    <a href="#windows-step-4"><span>04</span> Verifikasi</a>
+                    <a href="#windows-step-5"><span>05</span> Jalankan</a>
+                  </nav>
+                </aside>
+
+                <div class="panel-card">
+                  <div class="panel-head">
+                    <span class="panel-icon is-windows"
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#i-windows"></use></svg
+                    ></span>
+                    <div>
+                      <span class="panel-kicker">Windows · Command Prompt</span>
+                      <h3>Satu terminal, semua proyek.</h3>
+                      <p>
+                        Pakai npm untuk instalasi yang paling mudah. CMD sudah
+                        cukup; PowerShell atau Windows Terminal juga bisa
+                        dipakai.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="callout callout-info">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-info"></use>
+                    </svg>
+                    <div>
+                      <strong>winget hanya untuk Node.js.</strong>
+                      <p>
+                        OpenCode tidak menyediakan paket winget, Chocolatey,
+                        atau Scoop. Gunakan npm atau zip standalone resmi di
+                        bagian alternatif.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="steps">
+                    <article class="step" id="windows-step-1" data-step="1">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 1 selesai"
+                      >
+                        <span class="step-number">01</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 01</span>
+                        <h4>Buka CMD dan cek winget</h4>
+                        <p>
+                          Tekan <kbd>Win</kbd>+<kbd>R</kbd>, ketik
+                          <code>cmd</code>, lalu Enter. Cek apakah winget
+                          tersedia untuk memasang Node.js.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">cmd</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah cek winget"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>winget --version</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Jika winget tidak dikenali, pasang “App Installer”
+                          dari Microsoft Store atau unduh Node.js LTS langsung
+                          dari nodejs.org.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="windows-step-2" data-step="2">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 2 selesai"
+                      >
+                        <span class="step-number">02</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 02</span>
+                        <h4>Install Node.js LTS</h4>
+                        <p>
+                          OpenCode membutuhkan Node.js untuk metode npm.
+                          Perintah ini memasang versi LTS terbaru.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">cmd</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah install Node.js"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>winget install --id OpenJS.NodeJS.LTS -e</code></pre>
+                        </div>
+                        <p>
+                          <strong>Penting:</strong> tutup CMD, lalu buka CMD
+                          baru agar PATH Node.js terbaca. Verifikasi dengan:
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">cmd</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah cek Node dan npm"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>node -v
+npm -v</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Node.js LTS 22 atau lebih baru direkomendasikan. Kalau
+                          muncul versi, lanjut ke langkah berikutnya.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="windows-step-3" data-step="3">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 3 selesai"
+                      >
+                        <span class="step-number">03</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 03</span>
+                        <h4>Install OpenCode lewat npm</h4>
+                        <p>
+                          Pasang paket CLI resmi secara global. npm akan memilih
+                          binary native yang sesuai dengan Windows kamu.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">cmd</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah install OpenCode Windows"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>npm install -g @opencode/cli</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Abaikan peringatan deprecated dari dependency lain
+                          selama instalasi berhasil. Jika muncul
+                          <code>EACCES</code>, lihat bagian troubleshooting.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="windows-step-4" data-step="4">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 4 selesai"
+                      >
+                        <span class="step-number">04</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 04</span>
+                        <h4>Verifikasi instalasi</h4>
+                        <p>
+                          Pastikan perintah <code>opencode</code> sudah dikenali
+                          oleh CMD.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">cmd</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah cek versi OpenCode Windows"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>opencode --version</code></pre>
+                        </div>
+                        <p>
+                          Kalau muncul
+                          <code>'opencode' is not recognized</code>, tutup dan
+                          buka ulang CMD. Masih gagal? Cek lokasi binary dan
+                          folder global npm:
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">cmd</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah cek lokasi OpenCode"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>where opencode
+npm config get prefix</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Hasil yang diharapkan: <code>opencode v2.x.x</code>.
+                          Solusi PATH lengkap ada di troubleshooting.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="windows-step-5" data-step="5">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 5 selesai"
+                      >
+                        <span class="step-number">05</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 05</span>
+                        <h4>Buka proyek dan jalankan</h4>
+                        <p>
+                          Buat folder proyek (jika belum ada), masuk ke
+                          dalamnya, lalu jalankan OpenCode.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">cmd</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah menjalankan OpenCode Windows"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>if not exist "%USERPROFILE%\Projects" mkdir "%USERPROFILE%\Projects"
+cd /d "%USERPROFILE%\Projects"
+opencode</code></pre>
+                        </div>
+                        <p>
+                          Di dalam TUI, ketik <code>/connect</code> untuk
+                          menghubungkan provider, lalu
+                          <code>/models</code> untuk memilih model.
+                        </p>
+                        <p class="step-note">
+                          Windows Terminal memberi pengalaman TUI yang lebih
+                          nyaman daripada CMD klasik, tetapi perintahnya sama.
+                          Update dengan <code>opencode upgrade</code>.
+                        </p>
+                      </div>
+                    </article>
+                  </div>
+
+                  <details class="alt-method" id="windows-binary">
+                    <summary>
+                      <span class="alt-summary">
+                        <span class="alt-kicker">Alternatif</span>
+                        <span class="alt-title"
+                          >Zip standalone — tanpa Node.js</span
+                        >
+                      </span>
+                      <span class="chevron" aria-hidden="true"></span>
+                    </summary>
+                    <div class="alt-body">
+                      <p>
+                        Unduh binary resmi langsung dari OpenCode, ekstrak, lalu
+                        tambahkan foldernya ke PATH. Cocok kalau tidak ingin
+                        memasang Node.js.
+                      </p>
+
+                      <div class="alt-step">
+                        <span class="alt-step-number">01</span>
+                        <div>
+                          <h5>Unduh dan ekstrak</h5>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">cmd</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin perintah unduh binary Windows"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>mkdir "%LOCALAPPDATA%\Programs\opencode"
+curl -L -o "%TEMP%\opencode.zip" https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64.zip
+tar -xf "%TEMP%\opencode.zip" -C "%LOCALAPPDATA%\Programs\opencode"</code></pre>
+                          </div>
+                          <p class="step-note">
+                            Untuk Windows ARM64, ganti URL dengan
+                            <code>opencode-windows-arm64.zip</code>.
+                            <code>curl</code> dan <code>tar</code> sudah
+                            tersedia di Windows 10 1803+.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="alt-step">
+                        <span class="alt-step-number">02</span>
+                        <div>
+                          <h5>Tes binary</h5>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">cmd</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin perintah tes binary Windows"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>"%LOCALAPPDATA%\Programs\opencode\opencode.exe" --version</code></pre>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="alt-step">
+                        <span class="alt-step-number">03</span>
+                        <div>
+                          <h5>Tambahkan ke PATH pengguna</h5>
+                          <p>
+                            Jalankan perintah PowerShell berikut dari CMD.
+                            Perintah ini menambahkan folder OpenCode ke PATH
+                            user tanpa menimpa PATH yang sudah ada.
+                          </p>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">cmd → powershell</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin perintah menambahkan OpenCode ke PATH"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>powershell -NoProfile -Command "$d = Join-Path $env:LOCALAPPDATA 'Programs\opencode'; $p = [Environment]::GetEnvironmentVariable('Path','User'); if (($p -split ';') -notcontains $d) { [Environment]::SetEnvironmentVariable('Path', ($p.TrimEnd(';') + ';' + $d), 'User') }"</code></pre>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="alt-step">
+                        <span class="alt-step-number">04</span>
+                        <div>
+                          <h5>Buka CMD baru dan verifikasi</h5>
+                          <div class="code-block">
+                            <div class="code-bar">
+                              <span class="code-lang">cmd</span>
+                              <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy
+                                aria-label="Salin perintah verifikasi OpenCode Windows"
+                              >
+                                <svg class="icon copy-icon" aria-hidden="true">
+                                  <use href="#i-copy"></use>
+                                </svg>
+                                <svg class="icon check-icon" aria-hidden="true">
+                                  <use href="#i-check"></use>
+                                </svg>
+                                <span>Salin</span>
+                              </button>
+                            </div>
+                            <pre><code>opencode --version</code></pre>
+                          </div>
+                          <p class="step-note">
+                            Tutup semua jendela CMD sebelum mencoba. Binary
+                            berukuran ±280 MB, jadi antivirus bisa memindainya
+                            saat pertama kali dijalankan.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </section>
+
+            <section
+              class="platform-panel"
+              id="panel-macos"
+              role="tabpanel"
+              aria-labelledby="tab-macos"
+              data-panel="macos"
+              hidden
+            >
+              <div class="guide-layout">
+                <aside class="guide-rail">
+                  <div class="rail-card progress-card">
+                    <div class="rail-card-head">
+                      <span>Kemajuan</span>
+                      <button
+                        class="reset-btn"
+                        type="button"
+                        data-reset="macos"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                    <div
+                      class="progress-ring"
+                      data-progress-ring="macos"
+                      style="--progress: 0"
+                    >
+                      <div class="progress-ring-inner">
+                        <strong data-progress-value="macos">0%</strong>
+                        <span data-progress-count="macos">0/5</span>
+                      </div>
+                    </div>
+                    <p class="progress-caption">
+                      Tandai langkah yang sudah selesai. Progres disimpan di
+                      browser ini.
+                    </p>
+                  </div>
+
+                  <div class="rail-card method-card">
+                    <span class="rail-label">Metode utama</span>
+                    <h3>Installer resmi</h3>
+                    <p>
+                      Satu perintah curl. Installer memilih binary Apple silicon
+                      atau Intel secara otomatis.
+                    </p>
+                    <ul class="fact-list">
+                      <li><span>Platform</span><strong>macOS 13+</strong></li>
+                      <li><span>Chip</span><strong>Apple / Intel</strong></li>
+                      <li><span>Ukuran</span><strong>±250 MB</strong></li>
+                      <li><span>Sumber</span><strong>Resmi</strong></li>
+                    </ul>
+                    <a
+                      class="rail-link"
+                      href="https://opencode.ai/docs/"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Dokumentasi resmi
+                      <svg class="icon icon-xs" aria-hidden="true">
+                        <use href="#i-external"></use>
+                      </svg>
+                    </a>
+                  </div>
+
+                  <nav class="rail-nav" aria-label="Langkah install macOS">
+                    <a href="#macos-step-1"><span>01</span> Buka Terminal</a>
+                    <a href="#macos-step-2"
+                      ><span>02</span> Jalankan installer</a
+                    >
+                    <a href="#macos-step-3"><span>03</span> Muat ulang shell</a>
+                    <a href="#macos-step-4"><span>04</span> Verifikasi</a>
+                    <a href="#macos-step-5"><span>05</span> Jalankan</a>
+                  </nav>
+                </aside>
+
+                <div class="panel-card">
+                  <div class="panel-head">
+                    <span class="panel-icon is-macos"
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#i-laptop"></use></svg
+                    ></span>
+                    <div>
+                      <span class="panel-kicker">macOS · Terminal</span>
+                      <h3>Rumahnya di Terminal.</h3>
+                      <p>
+                        Installer curl mendeteksi Apple silicon atau Intel
+                        secara otomatis, lalu menyiapkan PATH di
+                        <code>~/.zshrc</code>.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="callout callout-tip">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-spark"></use>
+                    </svg>
+                    <div>
+                      <strong>Tidak perlu Xcode atau Homebrew.</strong>
+                      <p>
+                        Terminal bawaan macOS sudah cukup untuk metode utama.
+                        Homebrew dan zip standalone tersedia sebagai alternatif.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="steps">
+                    <article class="step" id="macos-step-1" data-step="1">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 1 selesai"
+                      >
+                        <span class="step-number">01</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 01</span>
+                        <h4>Buka Terminal</h4>
+                        <p>
+                          Tekan <kbd>Cmd</kbd>+<kbd>Space</kbd>, ketik
+                          <code>Terminal</code>, lalu Enter. Cek versi macOS
+                          untuk memastikan sistemnya didukung.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">zsh</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah cek versi macOS"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>sw_vers</code></pre>
+                        </div>
+                        <p class="step-note">
+                          macOS 13 (Ventura) atau lebih baru direkomendasikan.
+                          Terminal bawaan memakai zsh.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="macos-step-2" data-step="2">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 2 selesai"
+                      >
+                        <span class="step-number">02</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 02</span>
+                        <h4>Jalankan installer resmi</h4>
+                        <p>
+                          Perintah ini mengunduh versi terbaru OpenCode V2,
+                          memilih arsitektur yang tepat, lalu memasang binary ke
+                          <code>~/.opencode/bin</code>.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">zsh</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin installer OpenCode macOS"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>curl -fsSL https://opencode.ai/v2/install | bash</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Installer juga menambahkan
+                          <code>export PATH="$HOME/.opencode/bin:$PATH"</code>
+                          ke file konfigurasi shell kamu.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="macos-step-3" data-step="3">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 3 selesai"
+                      >
+                        <span class="step-number">03</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 03</span>
+                        <h4>Muat ulang shell</h4>
+                        <p>
+                          Agar PATH baru terbaca, muat ulang shell.
+                          Alternatifnya, tutup lalu buka lagi jendela Terminal.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">zsh</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah reload shell"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>exec $SHELL -l</code></pre>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="step" id="macos-step-4" data-step="4">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 4 selesai"
+                      >
+                        <span class="step-number">04</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 04</span>
+                        <h4>Verifikasi instalasi</h4>
+                        <p>
+                          Pastikan binary sudah ada di PATH dan versinya
+                          terbaca.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">zsh</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah cek versi OpenCode macOS"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>opencode --version
+which opencode</code></pre>
+                        </div>
+                        <p class="step-note">
+                          Hasil yang diharapkan:
+                          <code>opencode v2.x.x</code> dan path
+                          <code>~/.opencode/bin/opencode</code>. Kalau gagal,
+                          lihat troubleshooting PATH.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="step" id="macos-step-5" data-step="5">
+                      <button
+                        class="step-check"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Tandai langkah 5 selesai"
+                      >
+                        <span class="step-number">05</span>
+                        <svg class="icon step-check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                      <div class="step-content">
+                        <span class="step-kicker">Langkah 05</span>
+                        <h4>Buka proyek dan jalankan</h4>
+                        <p>
+                          Buat folder proyek, masuk ke dalamnya, lalu jalankan
+                          OpenCode.
+                        </p>
+                        <div class="code-block">
+                          <div class="code-bar">
+                            <span class="code-lang">zsh</span>
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Salin perintah menjalankan OpenCode macOS"
+                            >
+                              <svg class="icon copy-icon" aria-hidden="true">
+                                <use href="#i-copy"></use>
+                              </svg>
+                              <svg class="icon check-icon" aria-hidden="true">
+                                <use href="#i-check"></use>
+                              </svg>
+                              <span>Salin</span>
+                            </button>
+                          </div>
+                          <pre><code>mkdir -p ~/Projects
+cd ~/Projects
+opencode</code></pre>
+                        </div>
+                        <p>
+                          Di dalam TUI, ketik <code>/connect</code> untuk
+                          menghubungkan provider, lalu
+                          <code>/models</code> untuk memilih model.
+                        </p>
+                        <p class="step-note">
+                          Update dengan <code>opencode upgrade</code>. Untuk
+                          pengalaman terminal terbaik, gunakan Ghostty, WezTerm,
+                          atau iTerm2.
+                        </p>
+                      </div>
+                    </article>
+                  </div>
+
+                  <details class="alt-method" id="macos-homebrew">
+                    <summary>
+                      <span class="alt-summary">
+                        <span class="alt-kicker">Alternatif 1</span>
+                        <span class="alt-title">Homebrew</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true"></span>
+                    </summary>
+                    <div class="alt-body">
+                      <p>
+                        Kalau Homebrew sudah terpasang, satu perintah ini cukup.
+                        Tap <code>anomalyco/tap</code> akan ditambahkan
+                        otomatis.
+                      </p>
+                      <div class="code-block">
+                        <div class="code-bar">
+                          <span class="code-lang">zsh</span>
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy
+                            aria-label="Salin perintah install OpenCode Homebrew"
+                          >
+                            <svg class="icon copy-icon" aria-hidden="true">
+                              <use href="#i-copy"></use>
+                            </svg>
+                            <svg class="icon check-icon" aria-hidden="true">
+                              <use href="#i-check"></use>
+                            </svg>
+                            <span>Salin</span>
+                          </button>
+                        </div>
+                        <pre><code>brew install anomalyco/tap/opencode-v2
+opencode --version</code></pre>
+                      </div>
+                      <p>
+                        Belum punya Homebrew? Install dulu dengan skrip resmi
+                        Homebrew:
+                      </p>
+                      <div class="code-block">
+                        <div class="code-bar">
+                          <span class="code-lang">zsh</span>
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy
+                            aria-label="Salin installer Homebrew"
+                          >
+                            <svg class="icon copy-icon" aria-hidden="true">
+                              <use href="#i-copy"></use>
+                            </svg>
+                            <svg class="icon check-icon" aria-hidden="true">
+                              <use href="#i-check"></use>
+                            </svg>
+                            <span>Salin</span>
+                          </button>
+                        </div>
+                        <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+                      </div>
+                      <p class="step-note">
+                        Sudah punya Node.js? Alternatif lain:
+                        <code>npm install -g @opencode/cli</code>. Update
+                        Homebrew dengan <code>brew upgrade opencode-v2</code>.
+                      </p>
+                    </div>
+                  </details>
+
+                  <details class="alt-method" id="macos-binary">
+                    <summary>
+                      <span class="alt-summary">
+                        <span class="alt-kicker">Alternatif 2</span>
+                        <span class="alt-title"
+                          >Zip standalone — tanpa installer</span
+                        >
+                      </span>
+                      <span class="chevron" aria-hidden="true"></span>
+                    </summary>
+                    <div class="alt-body">
+                      <p>
+                        Unduh binary resmi langsung, ekstrak ke
+                        <code>~/.local/bin</code>, lalu tambahkan folder itu ke
+                        PATH. Pilih arsitektur sesuai chip Mac kamu.
+                      </p>
+                      <div class="code-block">
+                        <div class="code-bar">
+                          <span class="code-lang">zsh · Apple silicon</span>
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy
+                            aria-label="Salin perintah binary macOS Apple silicon"
+                          >
+                            <svg class="icon copy-icon" aria-hidden="true">
+                              <use href="#i-copy"></use>
+                            </svg>
+                            <svg class="icon check-icon" aria-hidden="true">
+                              <use href="#i-check"></use>
+                            </svg>
+                            <span>Salin</span>
+                          </button>
+                        </div>
+                        <pre><code>mkdir -p ~/.local/bin
+curl -L -o /tmp/opencode.zip https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-arm64.zip
+unzip -o /tmp/opencode.zip -d ~/.local/bin
+chmod +x ~/.local/bin/opencode
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc
+exec $SHELL -l
+opencode --version</code></pre>
+                      </div>
+                      <p>
+                        Untuk Mac Intel, ganti nama file menjadi
+                        <code>opencode-darwin-x64.zip</code>. Cek chip dengan
+                        <code>uname -m</code>: <code>arm64</code> untuk Apple
+                        silicon, <code>x86_64</code> untuk Intel.
+                      </p>
+                      <div class="code-block">
+                        <div class="code-bar">
+                          <span class="code-lang">zsh</span>
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy
+                            aria-label="Salin perintah cek arsitektur Mac"
+                          >
+                            <svg class="icon copy-icon" aria-hidden="true">
+                              <use href="#i-copy"></use>
+                            </svg>
+                            <svg class="icon check-icon" aria-hidden="true">
+                              <use href="#i-check"></use>
+                            </svg>
+                            <span>Salin</span>
+                          </button>
+                        </div>
+                        <pre><code>uname -m</code></pre>
+                      </div>
+                      <p class="step-note">
+                        Jika macOS menolak membuka binary karena developer tidak
+                        terverifikasi, hapus atribut quarantine:
+                        <code
+                          >xattr -d com.apple.quarantine
+                          ~/.local/bin/opencode</code
+                        >.
+                      </p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="section readme-section" id="readme-opencode">
+        <div class="container">
+          <div class="section-heading center reveal">
+            <span class="eyebrow">README</span>
+            <h2>OpenCode V2 — catatan cepat.</h2>
+            <p>
+              Ringkasan gaya README untuk memulai OpenCode, bukan video. Semua
+              instruksi di bawah disesuaikan untuk OpenCode V2.
+            </p>
+          </div>
+
+          <article class="readme-card reveal">
+            <p class="readme-actions">
+              <a
+                class="btn btn-primary"
+                href="downloads/opencode-tutorial.zip"
+                download="opencode-tutorial.zip"
+              >
+                Download semua file (.zip)
+              </a>
+              <a class="btn btn-secondary" href="download.html">
+                Download Termux terbaru
+              </a>
+            </p>
+            <header class="readme-hero">
+              <img
+                class="readme-image"
+                src="assets/opencode-readme.svg"
+                alt="OpenCode V2 terminal"
+                width="1200"
+                height="630"
+              />
+              <div>
+                <h3>Run OpenCode V2 on Android, Windows CMD, and macOS</h3>
+                <p>
+                  Panduan cepat menjalankan OpenCode CLI di Android Termux,
+                  Windows CMD, dan macOS Terminal untuk coding dengan AI dari
+                  terminal.
+                </p>
+              </div>
+            </header>
+
+            <hr />
+
+            <section>
+              <h4>Ringkasan</h4>
+              <ul>
+                <li>
+                  Jalankan OpenCode CLI di Android/Termux, Windows CMD, atau
+                  macOS.
+                </li>
+                <li>
+                  Gunakan provider AI yang kamu konfigurasi; jangan hardcode API
+                  key.
+                </li>
+                <li>
+                  Bekerja langsung dari terminal untuk coding, debugging, dan
+                  pertanyaan.
+                </li>
+                <li>
+                  Termux memakai jalur komunitas; Windows/macOS memakai
+                  installer resmi OpenCode V2.
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h4>Persyaratan</h4>
+              <ul>
+                <li>
+                  <strong>Android Termux:</strong> Android 9+, aarch64, ~200 MB
+                  untuk build native komunitas; internet.
+                </li>
+                <li>
+                  <strong>Termux proot alternatif:</strong> Android +
+                  proot-distro Ubuntu, ~1–2 GB; internet.
+                </li>
+                <li>
+                  <strong>Windows CMD:</strong> Windows + Node.js LTS + npm
+                  untuk metode npm; atau zip standalone; internet.
+                </li>
+                <li>
+                  <strong>macOS Terminal:</strong> macOS + zsh/bash; Homebrew
+                  opsional; internet.
+                </li>
+                <li>
+                  <strong>Provider AI:</strong> konfigurasi provider/API key
+                  sesuai dokumentasi OpenCode.
+                </li>
+              </ul>
+              <p class="step-note">
+                Rekomendasi umum: RAM 4 GB, Termux paket terbaru, dan Node.js
+                LTS untuk metode npm. Android belum didukung resmi; jalur Termux
+                memakai build komunitas atau proot.
+              </p>
+            </section>
+
+            <section>
+              <h4>Instalasi</h4>
+
+              <h5>0. Siapkan Android, storage, Termux & Ubuntu</h5>
+              <p>
+                <a
+                  href="https://f-droid.org/en/packages/com.termux/"
+                  target="_blank"
+                  rel="noopener"
+                  ><strong>Download Termux dari F-Droid</strong></a
+                >, bukan versi Play Store. Di Termux, <code>pkg</code> adalah
+                package manager. Izin storage hanya perlu ditanya sekali.
+              </p>
+              <p><strong>pkg · Termux</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">pkg update</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin pkg update"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>pkg update -y && pkg upgrade -y</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">pkg install</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin pkg install dependency Termux"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>pkg install -y curl tar git proot-distro nodejs-lts</code></pre>
+              </div>
+              <p><strong>termux-setup-storage</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">termux-setup-storage</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin termux-setup-storage"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>termux-setup-storage</code></pre>
+              </div>
+              <p><strong>npm · cek versi</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">npm</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin cek npm"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>npm -v</code></pre>
+              </div>
+              <p>
+                Setelah memilih <strong>Izinkan</strong>, project bisa dibuka
+                dari <code>/sdcard</code>. Untuk OpenCode Termux native,
+                <code>nodejs-lts</code>/npm tidak wajib; pakai jalur resmi
+                komunitas di bawah. Untuk metode npm atau Ubuntu proot, Node.js
+                LTS + <code>npm</code> diperlukan.
+              </p>
+              <p><strong>Install Ubuntu di dalam Termux tanpa root:</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">bash · Termux</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin install Ubuntu proot di Termux"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>proot-distro install ubuntu</code></pre>
+              </div>
+              <p><strong>Masuk ke Ubuntu proot:</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">proot-distro login</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin masuk Ubuntu proot"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>proot-distro login ubuntu</code></pre>
+              </div>
+              <p>
+                Di dalam Ubuntu proot, package manager-nya adalah
+                <code>apt</code>:
+              </p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">bash · Ubuntu proot</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin siapkan apt curl npm di Ubuntu"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>apt update</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">apt upgrade</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin apt upgrade"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>apt upgrade -y</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">apt install</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin apt install curl npm Ubuntu"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>apt install -y curl</code></pre>
+              </div>
+              <p><strong>curl · cek versi</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">curl</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin cek curl"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>curl --version</code></pre>
+              </div>
+              <p><strong>npm · cek versi</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">npm</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin cek npm di Ubuntu"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>npm -v</code></pre>
+              </div>
+              <ul>
+                <li>
+                  <strong>pkg:</strong> <code>pkg update</code>,
+                  <code>pkg upgrade</code>, <code>pkg install</code> untuk paket
+                  Termux.
+                </li>
+                <li>
+                  <strong>apt:</strong> <code>apt update</code>,
+                  <code>apt upgrade</code>, <code>apt install</code> untuk paket
+                  di Ubuntu proot.
+                </li>
+                <li>
+                  <strong>npm:</strong> <code>npm -v</code>, lalu
+                  <code>npm install -g @opencode/cli</code> atau
+                  <code>npm install -g @anthropic-ai/claude-code@latest</code>
+                  untuk route npm.
+                </li>
+                <li>
+                  <strong>curl:</strong> <code>curl --version</code>, dipakai
+                  installer <code>curl -fsSL ... | bash</code>.
+                </li>
+              </ul>
+
+              <h5>1. Siapkan dependency</h5>
+              <p><strong>Termux:</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">bash · Termux</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin siapkan Termux"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>pkg update -y && pkg upgrade -y
+pkg install -y curl tar</code></pre>
+              </div>
+              <p>
+                <strong>Windows CMD:</strong> install Node.js LTS, lalu buka CMD
+                baru.
+              </p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">cmd</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin cek Node Windows"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>node -v
+npm -v</code></pre>
+              </div>
+
+              <h5>2. Install OpenCode CLI</h5>
+              <p><strong>Termux native komunitas:</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">bash · Termux</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin install OpenCode Termux"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>curl -fsSL https://hope2333.github.io/repo/install.sh | sh -s -- --install opencode
+opencode --version</code></pre>
+              </div>
+              <p><strong>Windows CMD:</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">cmd</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin install OpenCode Windows"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>npm install -g @opencode/cli
+opencode --version</code></pre>
+              </div>
+              <p><strong>macOS Terminal:</strong></p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">zsh</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin install OpenCode macOS"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>curl -fsSL https://opencode.ai/v2/install | bash
+opencode --version</code></pre>
+              </div>
+
+              <h5>3. PATH</h5>
+              <p>
+                Kalau <code>opencode</code> tidak ditemukan, tambahkan lokasi
+                binary ke PATH. Official installer memakai
+                <code>~/.opencode/bin</code>; npm biasanya memakai prefix npm;
+                Windows standalone bisa ditaruh di folder khusus user.
+              </p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">bash</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin PATH OpenCode"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>echo 'export PATH="$HOME/.opencode/bin:$PATH"' &gt;&gt; ~/.bashrc
+exec bash -l
+which opencode</code></pre>
+              </div>
+            </section>
+
+            <section>
+              <h4>Mulai OpenCode</h4>
+              <p>Buka folder proyek lalu jalankan <code>opencode</code>.</p>
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-lang">terminal</span>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Salin mulai OpenCode"
+                  >
+                    <svg class="icon copy-icon" aria-hidden="true">
+                      <use href="#i-copy"></use>
+                    </svg>
+                    <svg class="icon check-icon" aria-hidden="true">
+                      <use href="#i-check"></use>
+                    </svg>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <pre><code>cd proyek-kamu
+opencode</code></pre>
+              </div>
+              <p>
+                Di Windows CMD, pakai <code>cd /d C:\path\proyek</code> lalu
+                <code>opencode</code>.
+              </p>
+            </section>
+
+            <section>
+              <h4>Contoh penggunaan</h4>
+              <ul>
+                <li>“write a python script to rename files in a folder”</li>
+                <li>“build a simple express API”</li>
+                <li>“fix this javascript error”</li>
+                <li>“jelaskan error ini dan sarankan perbaikan minimal”</li>
+                <li>“buat test unit untuk fungsi ini”</li>
+              </ul>
+            </section>
+
+            <section>
+              <h4>Update & uninstall</h4>
+              <div class="readme-grid">
+                <div>
+                  <strong>Update</strong>
+                  <pre><code>opencode upgrade</code></pre>
+                </div>
+                <div>
+                  <strong>Uninstall preview</strong>
+                  <pre><code>opencode uninstall --dry-run</code></pre>
+                </div>
+                <div>
+                  <strong>Uninstall</strong>
+                  <pre><code>opencode uninstall</code></pre>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <h4>Kesimpulan</h4>
+              <p>
+                Setelah instalasi, kamu punya OpenCode CLI untuk coding mobile,
+                AI-assisted development, dan workflow terminal. Tutorial lengkap
+                per platform ada di panduan di atas.
+              </p>
+            </section>
+
+            <footer class="readme-footer">
+              Inspirasi struktur README:
+              <a
+                href="https://github.com/AbuZar-Ansarii/ClaudeCodeOnPhone"
+                target="_blank"
+                rel="noopener"
+                >repo referensi</a
+              >. Konten disesuaikan ke OpenCode V2; tidak ada aset/foto pihak
+              ketiga.
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <section class="section post-section" id="setelah-install">
+        <div class="container">
+          <div class="section-heading split reveal">
+            <div>
+              <span class="eyebrow">Setelah terpasang</span>
+              <h2>Bukan cuma install.</h2>
+            </div>
+            <p>
+              Beberapa perintah ini yang akan sering kamu pakai. Simpan halaman
+              ini atau salin cheat sheet-nya.
+            </p>
+          </div>
+
+          <div class="post-grid">
+            <article class="post-card reveal">
+              <span class="post-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-terminal"></use></svg
+              ></span>
+              <h3>Buka proyek</h3>
+              <p>
+                Masuk ke folder proyek, lalu jalankan TUI. OpenCode membaca
+                konteks dari folder aktif.
+              </p>
+              <div class="mini-command">
+                <code>cd ~/proyek &amp;&amp; opencode</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah buka proyek"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="post-note">
+                Windows: <code>cd /d "%USERPROFILE%\Projects"</code> lalu
+                <code>opencode</code>.
+              </p>
+            </article>
+
+            <article class="post-card reveal">
+              <span class="post-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-key"></use></svg
+              ></span>
+              <h3>Hubungkan provider</h3>
+              <p>
+                Di dalam TUI, ketik <code>/connect</code>. Pilih provider, lalu
+                ikuti OAuth atau tempel API key.
+              </p>
+              <div class="mini-command">
+                <code>/connect</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah connect"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="post-note">
+                Bisa juga dari CLI: <code>opencode auth login</code>.
+              </p>
+            </article>
+
+            <article class="post-card reveal">
+              <span class="post-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-spark"></use></svg
+              ></span>
+              <h3>Pilih model</h3>
+              <p>
+                Ganti model kapan saja tanpa keluar dari sesi. Model gratis
+                sudah tersedia untuk mulai.
+              </p>
+              <div class="mini-command">
+                <code>/models</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah models"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="post-note">
+                Daftar model juga bisa dilihat lewat
+                <code>opencode models</code>.
+              </p>
+            </article>
+
+            <article class="post-card reveal">
+              <span class="post-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow-right"></use></svg
+              ></span>
+              <h3>Prompt sekali jalan</h3>
+              <p>
+                Butuh jawaban langsung tanpa membuka TUI? Gunakan mode
+                non-interaktif untuk script atau CI.
+              </p>
+              <div class="mini-command">
+                <code>opencode run "Jelaskan struktur proyek ini"</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah opencode run"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="post-note">Cocok untuk pertanyaan cepat dan otomasi.</p>
+            </article>
+
+            <article class="post-card reveal">
+              <span class="post-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-external"></use></svg
+              ></span>
+              <h3>Buka di browser</h3>
+              <p>
+                Pairing membuat tautan sekali pakai untuk membuka antarmuka web
+                OpenCode dari perangkat lain.
+              </p>
+              <div class="mini-command">
+                <code>opencode pair</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah opencode pair"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="post-note">
+                Tautan berlaku sekali dan kedaluwarsa dalam 5 menit.
+              </p>
+            </article>
+
+            <article class="post-card reveal">
+              <span class="post-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-shield"></use></svg
+              ></span>
+              <h3>Cek service</h3>
+              <p>
+                OpenCode berjalan di atas background service. Cek statusnya
+                kalau TUI terasa aneh atau lambat.
+              </p>
+              <div class="mini-command">
+                <code>opencode service status</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah service status"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="post-note">
+                Jika macet: <code>opencode service restart</code>.
+              </p>
+            </article>
+          </div>
+
+          <div class="cheat-card reveal">
+            <div class="cheat-head">
+              <div>
+                <span class="eyebrow">Cheat sheet</span>
+                <h3>Perintah yang sering dipakai.</h3>
+              </div>
+              <span class="cheat-badge"
+                ><svg class="icon icon-xs" aria-hidden="true">
+                  <use href="#i-terminal"></use>
+                </svg>
+                CLI V2</span
+              >
+            </div>
+            <div class="cheat-table-wrap">
+              <table class="cheat-table">
+                <thead>
+                  <tr>
+                    <th>Perintah</th>
+                    <th>Fungsi</th>
+                    <th><span class="sr-only">Salin</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>opencode</code></td>
+                    <td>Buka TUI di folder aktif</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah opencode"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>opencode ~/proyek</code></td>
+                    <td>Buka TUI di folder lain</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah buka folder lain"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>opencode run "..."</code></td>
+                    <td>Jalankan satu prompt tanpa TUI</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah opencode run"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>opencode mini</code></td>
+                    <td>TUI minimal untuk terminal kecil</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah opencode mini"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>opencode auth login</code></td>
+                    <td>Hubungkan provider dari CLI</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah auth login"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>opencode models</code></td>
+                    <td>Lihat model yang tersedia</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah opencode models"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>opencode upgrade</code></td>
+                    <td>Perbarui ke versi terbaru</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah upgrade"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>opencode uninstall --dry-run</code></td>
+                    <td>Pratinjau file yang akan dihapus</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah uninstall dry run"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>opencode --help</code></td>
+                    <td>Lihat semua flag dan subcommand</td>
+                    <td>
+                      <button
+                        class="copy-btn icon-only"
+                        type="button"
+                        data-copy
+                        aria-label="Salin perintah help"
+                      >
+                        <svg class="icon copy-icon" aria-hidden="true">
+                          <use href="#i-copy"></use></svg
+                        ><svg class="icon check-icon" aria-hidden="true">
+                          <use href="#i-check"></use>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cheat-note">
+              <code>/connect</code> dan <code>/models</code> diketik di dalam
+              TUI, bukan di shell. Semua perintah lain dijalankan dari terminal.
+            </p>
+          </div>
+
+          <div class="update-grid">
+            <article class="update-card reveal">
+              <span class="update-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-refresh"></use></svg
+              ></span>
+              <h3>Update OpenCode</h3>
+              <p>Satu perintah untuk semua metode yang didukung installer.</p>
+              <div class="mini-command">
+                <code>opencode upgrade</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah update OpenCode"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="update-note">
+                Alternatif: <code>npm install -g @opencode/cli@latest</code>,
+                <code>brew upgrade opencode-v2</code>, atau
+                <code>pkg upgrade opencode</code> (Termux).
+              </p>
+            </article>
+
+            <article class="update-card reveal">
+              <span class="update-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-trash"></use></svg
+              ></span>
+              <h3>Uninstall dengan aman</h3>
+              <p>
+                Lihat dulu apa yang akan dihapus, lalu konfirmasi. Sesi dan
+                konfigurasi tidak ikut dihapus.
+              </p>
+              <div class="mini-command">
+                <code>opencode uninstall --dry-run</code>
+                <button
+                  class="copy-btn icon-only"
+                  type="button"
+                  data-copy
+                  aria-label="Salin perintah uninstall OpenCode"
+                >
+                  <svg class="icon copy-icon" aria-hidden="true">
+                    <use href="#i-copy"></use>
+                  </svg>
+                  <svg class="icon check-icon" aria-hidden="true">
+                    <use href="#i-check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="update-note">
+                Jalankan <code>opencode uninstall</code> tanpa flag untuk
+                konfirmasi interaktif.
+              </p>
+            </article>
+
+            <article class="update-card reveal">
+              <span class="update-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-windows"></use></svg
+              ></span>
+              <h3>Lebih suka GUI?</h3>
+              <p>
+                OpenCode Desktop tersedia untuk Windows dan macOS, plus Linux.
+                Download build terbaru di situs resmi.
+              </p>
+              <a
+                class="text-link"
+                href="https://opencode.ai/docs/"
+                target="_blank"
+                rel="noopener"
+              >
+                Buka halaman download
+                <svg class="icon icon-xs" aria-hidden="true">
+                  <use href="#i-external"></use>
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section trouble-section" id="troubleshooting">
+        <div class="container">
+          <div class="section-heading center reveal">
+            <span class="eyebrow">Troubleshooting</span>
+            <h2>Kalau ada yang macet.</h2>
+            <p>
+              Delapan masalah paling umum, lengkap dengan perintah perbaikannya.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  ><span class="faq-num">01</span>
+                  <code>command not found: opencode</code> setelah install
+                  curl</span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Installer menaruh binary di <code>~/.opencode/bin</code>.
+                  Kalau PATH belum dimuat, shell tidak bisa menemukannya. Muat
+                  ulang PATH untuk sesi ini:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">zsh / bash</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah memperbaiki PATH"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>export PATH="$HOME/.opencode/bin:$PATH"
+exec $SHELL -l
+which opencode</code></pre>
+                </div>
+                <p>
+                  Kalau berhasil tetapi hilang lagi setelah Terminal ditutup,
+                  tambahkan baris PATH ke file shell kamu:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">zsh · macOS</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah menambahkan PATH ke zshrc"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>echo 'export PATH="$HOME/.opencode/bin:$PATH"' &gt;&gt; ~/.zshrc
+exec $SHELL -l</code></pre>
+                </div>
+                <p class="step-note">
+                  Di Linux/Termux, ganti <code>~/.zshrc</code> dengan
+                  <code>~/.bashrc</code>. Untuk build native Termux, binary ada
+                  di <code>$PREFIX/bin</code>; cukup tutup dan buka ulang
+                  Termux.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  ><span class="faq-num">02</span>
+                  <code>'opencode' is not recognized</code> di Windows</span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  CMD belum memuat PATH npm, atau folder global npm belum ada di
+                  PATH. Cek lokasi binary dan prefix npm:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">cmd</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah cek PATH npm Windows"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>where opencode
+npm config get prefix</code></pre>
+                </div>
+                <p>
+                  Jika prefix mengarah ke <code>%APPDATA%\npm</code>, tambahkan
+                  folder itu ke PATH user lewat PowerShell. Jalankan dari CMD:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">cmd → powershell</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah memperbaiki PATH npm"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>powershell -NoProfile -Command "$d = Join-Path $env:APPDATA 'npm'; $p = [Environment]::GetEnvironmentVariable('Path','User'); if (($p -split ';') -notcontains $d) { [Environment]::SetEnvironmentVariable('Path', ($p.TrimEnd(';') + ';' + $d), 'User') }"</code></pre>
+                </div>
+                <p class="step-note">
+                  Tutup semua jendela CMD, buka CMD baru, lalu coba
+                  <code>opencode --version</code> lagi. Kalau prefix-nya bukan
+                  <code>%APPDATA%\npm</code>, gunakan path hasil
+                  <code>npm config get prefix</code>.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  ><span class="faq-num">03</span> npm error
+                  <code>EACCES</code> saat install global</span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Jangan pakai <code>sudo npm install -g</code>. Lebih aman
+                  arahkan prefix npm ke folder milik user, lalu install ulang:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">zsh</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah fix EACCES npm"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>mkdir -p ~/.npm-global
+npm config set prefix ~/.npm-global
+echo 'export PATH="$HOME/.npm-global/bin:$PATH"' &gt;&gt; ~/.zshrc
+exec $SHELL -l
+npm install -g @opencode/cli</code></pre>
+                </div>
+                <p class="step-note">
+                  Di Linux/Termux, gunakan <code>~/.bashrc</code>. Di Windows,
+                  buka CMD sebagai Administrator hanya jika kamu memahami
+                  risikonya, atau gunakan metode zip standalone.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  ><span class="faq-num">04</span> Termux:
+                  <code>EBADPLATFORM</code> atau “Unsupported platform”</span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Ini bukan bug di perangkatmu. Paket npm resmi
+                  <code>@opencode/cli</code> belum mencantumkan
+                  <code>android</code> sebagai OS yang didukung. Jangan paksa
+                  dengan <code>--force</code>; gunakan salah satu jalur Termux
+                  yang disediakan:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">bash · Termux</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah install native Termux"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>curl -fsSL https://hope2333.github.io/repo/install.sh | sh -s -- --install opencode</code></pre>
+                </div>
+                <p>
+                  Atau pakai installer resmi di dalam Ubuntu proot. Langkah
+                  lengkapnya ada di
+                  <a href="#termux-proot"
+                    >alternatif proot pada panduan Termux</a
+                  >.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  ><span class="faq-num">05</span> Build native Termux gagal
+                  atau crash saat dibuka</span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Cek tiga hal: arsitektur, versi Android, dan ruang
+                  penyimpanan. Build native hanya untuk <code>aarch64</code> dan
+                  Android 9+.
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">bash · Termux</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah diagnosa Termux"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>uname -m
+getprop ro.build.version.sdk
+df -h "$PREFIX"</code></pre>
+                </div>
+                <p class="step-note">
+                  SDK harus 28 atau lebih. Pastikan Termux dari F-Droid/GitHub
+                  sudah di-update, lalu coba install ulang. Kalau tetap gagal,
+                  gunakan proot Ubuntu.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  ><span class="faq-num">06</span> macOS: “bad CPU type” atau
+                  aplikasi tidak bisa dibuka</span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Biasanya karena salah memilih arsitektur binary. Cek chip Mac,
+                  lalu pakai zip yang sesuai: <code>arm64</code> untuk Apple
+                  silicon, <code>x64</code> untuk Intel.
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">zsh</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah cek arsitektur Mac"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>uname -m</code></pre>
+                </div>
+                <p>
+                  Jika binary diunduh lewat browser dan diblokir Gatekeeper,
+                  hapus atribut quarantine:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">zsh</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah hapus quarantine macOS"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>xattr -d com.apple.quarantine ~/.local/bin/opencode</code></pre>
+                </div>
+                <p class="step-note">
+                  Kalau memakai installer curl, masalah ini biasanya tidak
+                  muncul karena file tidak diberi atribut quarantine.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  ><span class="faq-num">07</span> PowerShell:
+                  <code>npm.ps1 cannot be loaded</code></span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Execution policy PowerShell memblokir skrip npm. Pilihan
+                  paling sederhana: jalankan perintah di CMD, seperti panduan
+                  utama. Kalau tetap ingin memakai PowerShell:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">powershell</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah execution policy"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
+                </div>
+                <p class="step-note">
+                  Ini mengizinkan skrip lokal yang ditandatangani dan skrip yang
+                  kamu buat sendiri. Baca implikasinya sebelum mengubah policy.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  ><span class="faq-num">08</span> TUI lambat, error service,
+                  atau ingin melihat log</span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  OpenCode memakai background service bersama. Cek kesehatan
+                  service, lalu restart kalau perlu:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">bash / zsh / cmd</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah diagnosa service"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>opencode service status
+opencode service restart
+opencode api get /api/info</code></pre>
+                </div>
+                <p>
+                  Log ada di
+                  <code>~/.local/share/opencode/log/opencode.log</code>. Ikuti
+                  log sambil mereproduksi masalah:
+                </p>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span class="code-lang">bash / zsh</span>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy
+                      aria-label="Salin perintah melihat log"
+                    >
+                      <svg class="icon copy-icon" aria-hidden="true">
+                        <use href="#i-copy"></use>
+                      </svg>
+                      <svg class="icon check-icon" aria-hidden="true">
+                        <use href="#i-check"></use>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre><code>tail -f ~/.local/share/opencode/log/opencode.log</code></pre>
+                </div>
+                <p class="step-note">
+                  Jangan menghapus database atau file service saat mendiagnosis.
+                  Redaksi API key dan isi prompt sebelum membagikan log.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="container">
+          <div class="section-heading split reveal">
+            <div>
+              <span class="eyebrow">FAQ</span>
+              <h2>Pertanyaan yang sering muncul.</h2>
+            </div>
+            <p>
+              Masih bingung? Mulai dari sini. Kalau jawabannya belum ada, cek
+              dokumentasi resmi OpenCode.
+            </p>
+          </div>
+
+          <div class="faq-grid">
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q">Apakah situs ini resmi?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Bukan. Ini panduan penggemar yang independen, tidak
+                  berafiliasi dengan Anomaly atau OpenCode. Perintah dan tautan
+                  di sini mengacu ke dokumentasi resmi; selalu cek
+                  <a
+                    href="https://opencode.ai/docs/"
+                    target="_blank"
+                    rel="noopener"
+                    >opencode.ai/docs</a
+                  >
+                  untuk informasi terbaru.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q">Apakah OpenCode gratis?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  OpenCode adalah open source dan bisa dipakai gratis. Installer
+                  menyertakan akses ke model gratis untuk mulai. Kalau memakai
+                  provider berbayar, biaya penggunaan model tetap mengikuti akun
+                  provider kamu.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q">Apakah wajib install Node.js?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Tidak, kecuali kamu memilih metode npm. Installer curl,
+                  Homebrew, zip standalone, dan build native Termux tidak
+                  membutuhkan Node.js. Untuk Windows, npm adalah metode utama
+                  sehingga Node.js LTS perlu dipasang.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q">Kenapa Termux tidak didukung resmi?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Paket npm OpenCode V2 saat ini menargetkan darwin, linux, dan
+                  win32. Android/Bionic belum masuk daftar platform resmi. Build
+                  native komunitas dan proot Ubuntu adalah dua jalur yang bisa
+                  dipakai sampai dukungan resmi tersedia.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q">Bisa install di Windows tanpa admin?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Biasanya bisa. npm memasang paket ke folder user, dan metode
+                  zip standalone tidak butuh admin. Installer Node.js lewat
+                  winget atau MSI mungkin meminta elevasi tergantung kebijakan
+                  sistem.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q"
+                  >Berapa ukuran unduhan dan penyimpanan?</span
+                >
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Binary CLI sekitar 115–280 MB tergantung platform. Build
+                  native Termux sekitar 200 MB. Proot Ubuntu membutuhkan
+                  tambahan 1–2 GB untuk rootfs dan dependensi. Sesi dan cache
+                  akan bertambah seiring pemakaian.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q">Bagaimana cara update OpenCode?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Jalankan <code>opencode upgrade</code>. Kalau install lewat
+                  package manager, kamu juga bisa memakai
+                  <code>npm install -g @opencode/cli@latest</code>,
+                  <code>brew upgrade opencode-v2</code>, atau
+                  <code>pkg upgrade opencode</code> untuk Termux.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>
+                <span class="faq-q">Apakah ada aplikasi desktop?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Ada. OpenCode Desktop tersedia untuk Windows, macOS, dan
+                  Linux. Unduh build terbaru dari
+                  <a
+                    href="https://opencode.ai/docs/"
+                    target="_blank"
+                    rel="noopener"
+                    >halaman resmi OpenCode</a
+                  >. Panduan ini fokus pada CLI karena itu yang bisa berjalan di
+                  Termux.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta-section">
+        <div class="container">
+          <div class="cta reveal">
+            <div class="cta-glow" aria-hidden="true"></div>
+            <span class="cta-badge"
+              ><svg class="icon icon-xs" aria-hidden="true">
+                <use href="#i-spark"></use>
+              </svg>
+              Open source · MIT</span
+            >
+            <h2>Siap bikin sesuatu?</h2>
+            <p>
+              Pilih platform, ikuti lima langkah, dan mulai sesi pertamamu.
+              Semua perintah bisa disalin.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="#panduan">
+                Pilih platform
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow-right"></use>
+                </svg>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/anomalyco/opencode"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg class="icon icon-sm" aria-hidden="true">
+                  <use href="#i-github"></use>
+                </svg>
+                Lihat di GitHub
+              </a>
+            </div>
+            <span class="cta-note">Tidak perlu kartu kredit untuk mulai.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#atas" aria-label="Kembali ke atas">
+            <span class="brand-mark" aria-hidden="true">&gt;_</span>
+            <span class="brand-text">opencode<span>.guide</span></span>
+          </a>
+          <p>
+            Panduan install OpenCode V2 untuk Termux, Windows, dan macOS. Dibuat
+            untuk komunitas, bukan situs resmi.
+          </p>
+          <p class="footer-disclaimer">
+            Tidak berafiliasi dengan Anomaly atau OpenCode. Perintah dapat
+            berubah; selalu cek dokumentasi resmi.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Panduan</h3>
+          <a href="#ringkasan">Ringkasan cepat</a>
+          <a href="#panduan" data-platform-link="termux">Termux</a>
+          <a href="#panduan" data-platform-link="windows">Windows CMD</a>
+          <a href="#panduan" data-platform-link="macos">macOS</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sumber resmi</h3>
+          <a href="https://opencode.ai/docs/" target="_blank" rel="noopener"
+            >Dokumentasi OpenCode</a
+          >
+          <a
+            href="https://github.com/anomalyco/opencode"
+            target="_blank"
+            rel="noopener"
+            >GitHub OpenCode</a
+          >
+          <a
+            href="https://github.com/anomalyco/opencode/releases"
+            target="_blank"
+            rel="noopener"
+            >Releases</a
+          >
+          <a
+            href="https://nodejs.org/en/download"
+            target="_blank"
+            rel="noopener"
+            >Node.js</a
+          >
+          <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Komunitas</h3>
+          <a
+            href="https://github.com/Hope2333/opencode-termux"
+            target="_blank"
+            rel="noopener"
+            >Build native Termux</a
+          >
+          <a
+            href="https://github.com/termux/proot-distro"
+            target="_blank"
+            rel="noopener"
+            >proot-distro</a
+          >
+          <a
+            href="https://github.com/anomalyco/opencode/issues/47612"
+            target="_blank"
+            rel="noopener"
+            >Diskusi dukungan Android</a
+          >
+          <a href="https://termux.dev" target="_blank" rel="noopener">Termux</a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>
+          © <span id="year">2026</span> opencode.guide · Dibuat dengan
+          <svg class="icon icon-xs heart" aria-hidden="true">
+            <use href="#i-heart"></use>
+          </svg>
+          untuk komunitas.
+        </p>
+        <p>Terakhir diperbarui: 27 November 2026 · OpenCode V2.4.x</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+      <span id="toastText">Perintah disalin</span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
